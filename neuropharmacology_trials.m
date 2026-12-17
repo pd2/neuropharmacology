@@ -41,7 +41,7 @@ out_path = 'results/';
 drug = 'Carbachol';
 
 % name of the input excel file
-% xl_file_name = 'NBQX';
+input_xl_file_name = 'NBQX';
 % xl_file_name = 'Carbachol - peak-10uM';
 
 % name of the sheet within the excel file to process
@@ -90,7 +90,7 @@ end
 %% process excel file
 
 % concatenate input file name
-input_file_name = [data_path '/' xl_file_name '.xlsx'];
+input_file_name = [data_path '/' input_xl_file_name '.xlsx'];
 
 % verify input file integrity
 if exist(input_file_name,'file') == 0

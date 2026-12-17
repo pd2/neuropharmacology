@@ -41,8 +41,8 @@ out_path = 'results/';
 drug = 'Carbachol';
 
 % name of the input excel file
-% xl_file_name = 'Carbachol';
-xl_file_name = 'Carbachol - peak-10uM';
+% xl_file_name = 'NBQX';
+% xl_file_name = 'Carbachol - peak-10uM';
 
 % name of the sheet within the excel file to process
 only_sheet = '';

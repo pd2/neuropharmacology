@@ -30,3 +30,52 @@ Output an Excel sheet for each drug with
 * population data (mean, s.e.m values) for each parameter as a (reference) time series
 * Sample size ? number of slices and number of animals
 
+## Python version
+
+A Python port of the MATLAB scripts is included. It produces the same population values as the MATLAB version (Excel output agrees to within 1e-14) and equivalent plots.
+
+| MATLAB | Python |
+| --- | --- |
+| `neuropharmacology_wrapper.m` | `neuropharmacology_wrapper.py` |
+| `neuropharmacology_trials.m` | `neuropharmacology_trials.py` |
+| `neuropharmacology_population.m` | `neuropharmacology_population.py` |
+| `neuropharma_stability.m`, `neuropharma_collate_trials.m`, `neuropharma_population_stats.m`, `np_xlswrite_w_header.m`, `np_annotate.m` | `neuropharma_utils.py` |
+
+Excel files are read and written with openpyxl, so Microsoft Excel is not needed.
+
+### Requirements
+
+Python 3.7+ with NumPy, Matplotlib and openpyxl:
+
+```
+pip install -r requirements.txt
+```
+
+### Usage
+
+Process all drugs on the list (edit the configuration at the top of the file to choose the drugs and outputs):
+
+```
+python neuropharmacology_wrapper.py
+```
+
+Plot each trial of one drug, with or without normalization w.r.t the control reading:
+
+```
+python neuropharmacology_trials.py --file NBQX --out-path results/trials
+python neuropharmacology_trials.py --file NBQX --out-path results/trials_norm --norm
+```
+
+Population statistics, Excel output and plots for one drug:
+
+```
+python neuropharmacology_population.py --file NBQX --drug NBQX --out-path results/population --out-file Population
+```
+
+Re-plot population data from an earlier population Excel file:
+
+```
+python neuropharmacology_population.py --data-path results --from-population-file Population-NBQX --sheet NBQX_pop --file NBQX --out-path results/population
+```
+
+Run any script with `--help` for all options. The functions can also be called from Python, e.g. `neuropharmacology_population(...)` returns the population time series and N values.

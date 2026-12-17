@@ -1,5 +1,5 @@
 # neuropharmacology
-MATLAB scripts process the neuropharmacology results documented in an excel sheet
+MATLAB and Python scripts process the neuropharmacology results documented in an excel sheet
 
 Each excel file is pertaining to 1 drug and each sheet pertains to 1 experiment trial.
 
